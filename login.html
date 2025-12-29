@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Shoppy</title>
+    <style>
+        /* --- Full page background (empty placeholder for your image) --- */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url(./c10.webp) no-repeat center center fixed; /* <-- ADD your image file here */
+            background-size: cover;
+        }
+
+        /* Dark overlay for better readability */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        /* Centered login container */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Stylish login box */
+        .login-box {
+            width: 400px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            text-align: center;
+            color: #fff;
+        }
+
+        .login-box h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        /* Stylish inputs */
+        .login-box input {
+            width: 100%;
+            padding: 14px 15px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .login-box input::placeholder {
+            color: #ddd;
+        }
+
+        .login-box input:focus {
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* Buttons */
+        .login-box button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            background: #ff6f61;
+            color: #fff;
+        }
+
+        .login-btn:hover {
+            background: #ff3b2f;
+        }
+
+        .guest-btn {
+            background: #333;
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        .guest-btn:hover {
+            background: #555;
+        }
+
+        /* Error message */
+        .error-msg {
+            color: #ff4c4c;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Register link */
+        .login-box p {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-box p a {
+            color: #fff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Login Form -->
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Login to Shoppy</h2>
+
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+
+            <button class="login-btn" onclick="login()">Login</button>
+            <button class="guest-btn" onclick="guestLogin()">Login as Guest</button>
+
+            <p id="errorMsg" class="error-msg"></p>
+            <p>Don't have an account? <a href="#" onclick="registerPage()">Register</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Demo users
+        const demoUsers = [
+            { username: "sreelakshmi", password: "12345" },
+            { username: "user2", password: "password" }
+        ];
+
+        function login() {
+            let username = document.getElementById("username").value.trim().toLowerCase();
+            let password = document.getElementById("password").value.trim();
+            const errorMsg = document.getElementById("errorMsg");
+
+            if (!username || !password) {
+                errorMsg.textContent = "Please enter both username and password.";
+                return;
+            }
+
+            const user = demoUsers.find(u => u.username.toLowerCase() === username && u.password === password);
+
+            if (user) {
+                localStorage.setItem("loggedInUser", JSON.stringify(user));
+                window.location.href = "index.html"; // Redirect to homepage
+            } else {
+                errorMsg.textContent = "Invalid username or password!";
+            }
+        }
+
+        function guestLogin() {
+            const guestUser = { username: "Guest", password: "" };
+            localStorage.setItem("loggedInUser", JSON.stringify(guestUser));
+            window.location.href = "index.html"; // Redirect as guest
+        }
+
+        function registerPage() {
+            alert("Register page coming soon!");
+        }
+    </script>
+</body>
+</html>

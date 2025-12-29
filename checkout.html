@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+
+    <!-- Font Awesome (for icons if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .checkout-container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .checkout-item {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+
+        .checkout-item img {
+            width: 80px;
+            margin-right: 15px;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 12px;
+            background: green;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .buy-btn:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Checkout</h2>
+
+<div class="checkout-container">
+    <div id="checkoutItems"></div>
+    <div class="total" id="totalCost">Total: ₹0</div>
+    <button class="buy-btn" onclick="placeOrder()">Buy Now</button>
+</div>
+
+<script>
+    let checkoutItemsDiv = document.getElementById("checkoutItems");
+    let totalCostDiv = document.getElementById("totalCost");
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        checkoutItemsDiv.innerHTML = "<p>Your cart is empty</p>";
+    } else {
+        cart.forEach(item => {
+            let price = Number(item.price);
+            let quantity = item.quantity || 1;
+            let itemTotal = price * quantity;
+            total += itemTotal;
+
+            checkoutItemsDiv.innerHTML += `
+                <div class="checkout-item">
+                    <img src="${item.image}">
+                    <div class="item-details">
+                        <p><b>${item.name}</b></p>
+                        <p>Price: ₹${price}</p>
+                        <p>Quantity: ${quantity}</p>
+                        <p class="price">Item Total: ₹${itemTotal}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        totalCostDiv.innerText = "Total: ₹" + total;
+    }
+
+    function placeOrder() {
+        alert("Order placed successfully!");
+        localStorage.removeItem("cart");
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
